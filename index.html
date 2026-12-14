@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="方寸之间">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>方寸之间</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <style>
@@ -1561,6 +1567,37 @@
       text-decoration: none;
     }
 
+    .settings-choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+
+    .settings-choice .choice-label {
+      width: 100%;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    .settings-choice .sound-button {
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .settings-choice .sound-button.is-selected {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: var(--green);
+      text-decoration: none;
+    }
+
     .progress-track {
       height: 6px;
       margin: -6px 0 18px;
@@ -1669,6 +1706,78 @@
       }
     }
 
+    /* 横屏且高度有限时：左侧放操作与信息，右侧棋盘吃满可用高度 */
+    @media (orientation: landscape) and (max-height: 560px) {
+      body.in-game .app {
+        width: min(100% - 24px, 980px);
+        padding-top: calc(10px + env(safe-area-inset-top));
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
+        align-items: start;
+      }
+
+      body.in-game #game-screen {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+        column-gap: 18px;
+        row-gap: 6px;
+        align-content: start;
+      }
+
+      body.in-game .game-topbar {
+        grid-column: 1;
+        margin-bottom: 2px;
+      }
+
+      body.in-game .game-heading {
+        grid-column: 1;
+        margin-bottom: 2px;
+      }
+
+      body.in-game .game-heading h2 {
+        margin-bottom: 2px;
+        font-size: 20px;
+      }
+
+      body.in-game .game-heading #game-instruction {
+        display: none;
+      }
+
+      body.in-game .target-prompt {
+        margin-top: 8px;
+        padding: 6px 14px;
+      }
+
+      body.in-game .stats {
+        grid-column: 1;
+        margin-bottom: 4px;
+      }
+
+      body.in-game .stat {
+        padding: 6px 0 6px 10px;
+      }
+
+      body.in-game .stat strong {
+        font-size: 16px;
+      }
+
+      body.in-game .progress-track {
+        grid-column: 1;
+        margin: 0 0 4px;
+      }
+
+      body.in-game #flip-control {
+        grid-column: 1;
+        margin: 0;
+      }
+
+      body.in-game #number-grid {
+        grid-column: 2;
+        grid-row: 1 / span 5;
+        margin: 0 auto;
+      }
+    }
+
     .number-grid.is-counting .number-cell {
       color: transparent;
     }
@@ -1685,13 +1794,29 @@
       border-radius: var(--radius);
       cursor: pointer;
       font-family: "Consolas", ui-monospace, "SFMono-Regular", Menlo, monospace;
-      font-size: clamp(20px, 5.5vmin, 32px);
+      font-size: calc(clamp(20px, 5.5vmin, 32px) * var(--cell-font-scale, 1));
       font-weight: 500;
       font-variant-numeric: tabular-nums lining-nums;
       font-feature-settings: "tnum" 1, "lnum" 1;
       line-height: 1;
       letter-spacing: 0.02em;
       transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    body[data-cell-font="small"] {
+      --cell-font-scale: 0.84;
+    }
+
+    body[data-cell-font="large"] {
+      --cell-font-scale: 1.18;
+    }
+
+    body[data-grid-size="small"] .number-grid {
+      gap: clamp(6px, 1.6vw, 12px);
+    }
+
+    body[data-grid-size="large"] .number-grid {
+      gap: clamp(3px, 0.9vw, 5px);
     }
 
     .number-grid[data-size="7"],
@@ -1701,19 +1826,19 @@
     }
 
     .number-grid[data-size="6"] .number-cell {
-      font-size: clamp(16px, 4.6vmin, 27px);
+      font-size: calc(clamp(16px, 4.6vmin, 27px) * var(--cell-font-scale, 1));
     }
 
     .number-grid[data-size="7"] .number-cell {
-      font-size: clamp(15px, 4.2vmin, 25px);
+      font-size: calc(clamp(15px, 4.2vmin, 25px) * var(--cell-font-scale, 1));
     }
 
     .number-grid[data-size="8"] .number-cell {
-      font-size: clamp(14px, 3.9vmin, 23px);
+      font-size: calc(clamp(14px, 3.9vmin, 23px) * var(--cell-font-scale, 1));
     }
 
     .number-grid.is-trap .number-cell {
-      font-size: clamp(19px, 5.2vmin, 30px);
+      font-size: calc(clamp(19px, 5.2vmin, 30px) * var(--cell-font-scale, 1));
     }
 
     .number-cell.is-decoy {
@@ -3033,6 +3158,7 @@
         <button class="sound-button" type="button" id="motion-toggle" aria-pressed="false">减弱动画：关</button>
         <button class="sound-button" type="button" id="rules-toggle" aria-pressed="true">规则提示：开</button>
         <button class="sound-button" type="button" id="survival-toggle" aria-pressed="false">生存：关</button>
+        <button class="sound-button" type="button" id="wake-toggle" aria-pressed="true">屏幕常亮：开</button>
       </div>
       <div class="survival-lives" id="survival-lives" hidden>
         <button class="sound-button is-selected" type="button" data-survival-lives="3" aria-pressed="true">3 命</button>
@@ -3040,6 +3166,19 @@
         <button class="sound-button" type="button" data-survival-lives="1" aria-pressed="false">1 命</button>
       </div>
       <p class="home-note settings-hint">减弱动画会关闭结算淡入、格子回弹与用时滚动；规则提示控制娱乐玩法开局前的说明；生存规则下每次点错或超时扣 1 条命，生命归零立即结束。</p>
+      <div class="settings-choice">
+        <span class="choice-label">格子大小</span>
+        <button class="sound-button" type="button" data-grid-size="small" aria-pressed="false">小</button>
+        <button class="sound-button is-selected" type="button" data-grid-size="standard" aria-pressed="true">标准</button>
+        <button class="sound-button" type="button" data-grid-size="large" aria-pressed="false">大</button>
+      </div>
+      <div class="settings-choice">
+        <span class="choice-label">数字字号</span>
+        <button class="sound-button" type="button" data-cell-font="small" aria-pressed="false">小</button>
+        <button class="sound-button is-selected" type="button" data-cell-font="standard" aria-pressed="true">标准</button>
+        <button class="sound-button" type="button" data-cell-font="large" aria-pressed="false">大</button>
+      </div>
+      <p class="home-note settings-hint">屏幕常亮需要浏览器支持并处于 HTTPS；格子大小只改变棋盘宽度与间距，数字字号只改变数字显示。</p>
       <p class="home-note">无需联网 · 成绩与进度仅保存在当前浏览器</p>
       <details class="training-log" id="training-log">
         <summary>最近训练记录</summary>
@@ -3760,6 +3899,9 @@
     const MOTION_KEY = "fangcun-between-motion-v1";
     const RULES_KEY = "fangcun-between-rules-v1";
     const SURVIVAL_KEY = "fangcun-between-survival-v1";
+    const DISPLAY_KEY = "fangcun-between-display-v1";
+    const DISPLAY_SIZES = ["small", "standard", "large"];
+    const GRID_MAX_WIDTH = { small: 480, standard: 560, large: 640 };
     const SURVIVAL_GRACE_SECONDS = 10;
     const SAMPLES_KEY = "samples";
     const CAMPAIGN_VERSION = 4;
@@ -3809,6 +3951,13 @@
     const survivalPreference = loadSurvivalPreference();
     let survivalEnabled = survivalPreference.enabled;
     let survivalLives = survivalPreference.lives;
+    const displayPreference = loadDisplayPreference();
+    let wakeLockEnabled = displayPreference.wakeLock;
+    let gridSizePref = displayPreference.gridSize;
+    let cellFontPref = displayPreference.cellFont;
+    let wakeLock = null;
+    let wakeLockRequestId = 0;
+    let fitTimers = [];
     let audioContext = null;
     let selectedClassicSize = 5;
     let sessionId = 0;
@@ -3971,6 +4120,90 @@
       } catch {
         return false;
       }
+    }
+
+    function loadDisplayPreference() {
+      const fallback = { wakeLock: true, gridSize: "standard", cellFont: "standard" };
+      try {
+        const raw = JSON.parse(localStorage.getItem(DISPLAY_KEY) || "null");
+        if (!raw || typeof raw !== "object") return fallback;
+        return {
+          wakeLock: typeof raw.wakeLock === "boolean" ? raw.wakeLock : true,
+          gridSize: DISPLAY_SIZES.includes(raw.gridSize) ? raw.gridSize : "standard",
+          cellFont: DISPLAY_SIZES.includes(raw.cellFont) ? raw.cellFont : "standard"
+        };
+      } catch {
+        return fallback;
+      }
+    }
+
+    function applyDisplayPreferences() {
+      document.body.dataset.gridSize = gridSizePref;
+      document.body.dataset.cellFont = cellFontPref;
+      const wakeButton = document.getElementById("wake-toggle");
+      wakeButton.textContent = wakeLockEnabled ? "屏幕常亮：开" : "屏幕常亮：关";
+      wakeButton.setAttribute("aria-pressed", String(wakeLockEnabled));
+      wakeButton.setAttribute("aria-label", wakeLockEnabled ? "关闭屏幕常亮" : "开启屏幕常亮");
+      document.querySelectorAll("[data-grid-size]").forEach((button) => {
+        const selected = button.dataset.gridSize === gridSizePref;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      document.querySelectorAll("[data-cell-font]").forEach((button) => {
+        const selected = button.dataset.cellFont === cellFontPref;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      scheduleFitGameBoard();
+    }
+
+    function persistDisplayPreference() {
+      try {
+        localStorage.setItem(DISPLAY_KEY, JSON.stringify({
+          wakeLock: wakeLockEnabled,
+          gridSize: gridSizePref,
+          cellFont: cellFontPref
+        }));
+      } catch {}
+      applyDisplayPreferences();
+    }
+
+    function shouldKeepScreenAwake() {
+      return wakeLockEnabled
+        && !document.hidden
+        && !document.getElementById("game-screen").hidden
+        && (state.status === "playing" || state.status === "countdown");
+    }
+
+    async function acquireWakeLock() {
+      if (wakeLock || !shouldKeepScreenAwake()) return;
+      if (!("wakeLock" in navigator) || typeof navigator.wakeLock.request !== "function") return;
+      const requestId = ++wakeLockRequestId;
+      try {
+        const lock = await navigator.wakeLock.request("screen");
+        if (requestId !== wakeLockRequestId || !shouldKeepScreenAwake()) {
+          lock.release().catch(() => {});
+          return;
+        }
+        wakeLock = lock;
+        lock.addEventListener("release", () => {
+          if (wakeLock === lock) wakeLock = null;
+        });
+      } catch {
+        // 浏览器不支持或非安全上下文时静默跳过，不影响游戏
+      }
+    }
+
+    function releaseWakeLock() {
+      wakeLockRequestId += 1;
+      const lock = wakeLock;
+      wakeLock = null;
+      if (lock) lock.release().catch(() => {});
+    }
+
+    function syncWakeLock() {
+      if (shouldKeepScreenAwake()) acquireWakeLock();
+      else releaseWakeLock();
     }
 
     function loadSurvivalPreference() {
@@ -4947,7 +5180,14 @@
         version: BACKUP_VERSION,
         exportedAt: new Date().toISOString(),
         data: saveData,
-        preferences: { sound: soundEnabled, night: nightEnabled, reducedMotion }
+        preferences: {
+          sound: soundEnabled,
+          night: nightEnabled,
+          reducedMotion,
+          wakeLock: wakeLockEnabled,
+          gridSize: gridSizePref,
+          cellFont: cellFontPref
+        }
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -5039,14 +5279,24 @@
             if (typeof payload.preferences?.sound === "boolean") soundEnabled = payload.preferences.sound;
             if (typeof payload.preferences?.night === "boolean") nightEnabled = payload.preferences.night;
             if (typeof payload.preferences?.reducedMotion === "boolean") reducedMotion = payload.preferences.reducedMotion;
+            if (typeof payload.preferences?.wakeLock === "boolean") wakeLockEnabled = payload.preferences.wakeLock;
+            if (DISPLAY_SIZES.includes(payload.preferences?.gridSize)) gridSizePref = payload.preferences.gridSize;
+            if (DISPLAY_SIZES.includes(payload.preferences?.cellFont)) cellFontPref = payload.preferences.cellFont;
             try {
               localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
               localStorage.setItem(THEME_KEY, nightEnabled ? "night" : "day");
               localStorage.setItem(MOTION_KEY, reducedMotion ? "reduce" : "full");
+              localStorage.setItem(DISPLAY_KEY, JSON.stringify({
+                wakeLock: wakeLockEnabled,
+                gridSize: gridSizePref,
+                cellFont: cellFontPref
+              }));
             } catch {}
             persistSave();
             applyNightMode();
             applyMotionPreference();
+            applyDisplayPreferences();
+            syncWakeLock();
             updateSoundButtons();
             selectClassicSize(selectedClassicSize);
             renderFunSetup();
@@ -5069,10 +5319,14 @@
       Object.entries(screens).forEach(([key, element]) => {
         element.hidden = key !== name;
       });
+      document.body.classList.toggle("in-game", name === "game");
       if (name !== "game") {
         document.body.style.setProperty("--grid-pitch", "32px");
+      } else {
+        scheduleFitGameBoard();
       }
       window.scrollTo({ top: 0, behavior: "instant" });
+      syncWakeLock();
     }
 
     function clearFlipWork() {
@@ -6233,7 +6487,20 @@
       const appWidth = app.clientWidth
         - (parseFloat(appStyle.paddingLeft) || 0)
         - (parseFloat(appStyle.paddingRight) || 0);
-      const maxWidth = Math.min(grid.parentElement.clientWidth || appWidth, appWidth, 560);
+      const maxWidthCap = GRID_MAX_WIDTH[gridSizePref] || GRID_MAX_WIDTH.standard;
+      let maxWidth = Math.min(grid.parentElement.clientWidth || appWidth, appWidth, maxWidthCap);
+      const landscape = document.body.classList.contains("in-game")
+        && window.matchMedia("(orientation: landscape) and (max-height: 560px)").matches;
+      if (landscape) {
+        const screenStyle = window.getComputedStyle(screen);
+        const columns = screenStyle.gridTemplateColumns.split(" ")
+          .map((value) => parseFloat(value))
+          .filter((value) => Number.isFinite(value));
+        const columnGap = parseFloat(screenStyle.columnGap) || 0;
+        // 横屏两栏时，棋盘只能用右栏宽度，而不是整个游戏页宽度
+        const rightWidth = screen.clientWidth - (columns[0] || 0) - columnGap;
+        if (rightWidth > 0) maxWidth = Math.min(rightWidth, maxWidthCap);
+      }
       const top = grid.getBoundingClientRect().top + window.scrollY;
       const available = window.innerHeight + window.scrollY - top - bottomSpace;
       if (!(maxWidth > 0) || !(available > 0)) return;
@@ -6245,7 +6512,16 @@
     }
 
     function scheduleFitGameBoard() {
+      if (document.getElementById("game-screen").hidden) return;
+      fitTimers.forEach((timer) => clearTimeout(timer));
+      fitTimers = [];
       window.requestAnimationFrame(fitGameBoard);
+      // 旋转与地址栏伸缩会连续改布局，补几次测量避免拿到旧尺寸
+      [60, 180, 360].forEach((delay) => {
+        fitTimers.push(window.setTimeout(() => {
+          if (!document.getElementById("game-screen").hidden) fitGameBoard();
+        }, delay));
+      });
     }
 
     function startGame(mode, size, levelId = null, funConfig = null) {
@@ -6516,6 +6792,7 @@
           state.status = "playing";
           state.startedAt = performance.now();
           state.lastClickAt = state.startedAt;
+          syncWakeLock();
           setGridFocus(gridFocusIndex, true);
           if (state.mode === "fun" && state.variant === "bank") {
             state.bankEndsAt = performance.now() + state.bankStart * 1000;
@@ -7213,6 +7490,7 @@
     function finishGame(success) {
       if (state.status !== "playing") return;
       state.status = "finished";
+      syncWakeLock();
       saveData.stats.totalGames += 1;
       saveData.stats.steps += state.step;
       saveData.stats.errors += state.errors;
@@ -7805,6 +8083,7 @@
       document.getElementById("confirm-accept").textContent = acceptLabel;
       confirmOverlay.hidden = false;
       document.getElementById("confirm-cancel").focus();
+      syncWakeLock();
     }
 
     function closeConfirmation(resumeGame) {
@@ -7835,6 +8114,7 @@
       const returnFocus = confirmReturnFocus;
       confirmReturnFocus = null;
       if (returnFocus?.isConnected) returnFocus.focus();
+      syncWakeLock();
     }
 
     function pauseGame(reason = "manual") {
@@ -7870,6 +8150,7 @@
           : "计时已暂停，准备好后继续。");
       pauseOverlay.hidden = false;
       document.getElementById("pause-resume").focus();
+      syncWakeLock();
     }
 
     function resumeGame() {
@@ -7902,6 +8183,7 @@
       const returnFocus = pauseReturnFocus;
       pauseReturnFocus = null;
       if (returnFocus?.isConnected) returnFocus.focus();
+      syncWakeLock();
     }
 
     function leaveGame() {
@@ -8089,13 +8371,19 @@
             localStorage.removeItem(THEME_KEY);
             localStorage.removeItem(MOTION_KEY);
             localStorage.removeItem(RULES_KEY);
+            localStorage.removeItem(DISPLAY_KEY);
           } catch {}
           nightEnabled = false;
           reducedMotion = false;
           rulesSuppressed = false;
+          wakeLockEnabled = true;
+          gridSizePref = "standard";
+          cellFontPref = "standard";
           applyNightMode();
           applyMotionPreference();
           applyRulesPreference();
+          applyDisplayPreferences();
+          syncWakeLock();
           saveData = createDefaultSave();
           selectClassicSize(selectedClassicSize);
           renderFunSetup();
@@ -8132,6 +8420,26 @@
     document.getElementById("survival-toggle").addEventListener("click", () => {
       survivalEnabled = !survivalEnabled;
       persistSurvivalPreference();
+    });
+
+    document.getElementById("wake-toggle").addEventListener("click", () => {
+      wakeLockEnabled = !wakeLockEnabled;
+      persistDisplayPreference();
+      syncWakeLock();
+    });
+
+    document.querySelectorAll("[data-grid-size]").forEach((button) => {
+      button.addEventListener("click", () => {
+        gridSizePref = button.dataset.gridSize;
+        persistDisplayPreference();
+      });
+    });
+
+    document.querySelectorAll("[data-cell-font]").forEach((button) => {
+      button.addEventListener("click", () => {
+        cellFontPref = button.dataset.cellFont;
+        persistDisplayPreference();
+      });
     });
 
     document.querySelectorAll("[data-survival-lives]").forEach((button) => {
@@ -8315,6 +8623,7 @@
       } else if (pauseReason === "hidden") {
         resumeGame();
       }
+      syncWakeLock();
     });
 
     window.addEventListener("blur", () => {
@@ -8394,6 +8703,7 @@
     applyMotionPreference();
     applyRulesPreference();
     applySurvivalPreference();
+    applyDisplayPreferences();
     updateSoundButtons();
     selectClassicSize(5);
     renderFunSetup();
@@ -8412,12 +8722,21 @@
         applyMotionPreference();
       }
     });
-    window.addEventListener("resize", () => {
-      if (!document.getElementById("game-screen").hidden) scheduleFitGameBoard();
-    });
-    window.addEventListener("orientationchange", () => {
-      if (!document.getElementById("game-screen").hidden) scheduleFitGameBoard();
-    });
+    window.addEventListener("resize", scheduleFitGameBoard);
+    window.addEventListener("orientationchange", scheduleFitGameBoard);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", scheduleFitGameBoard);
+      window.visualViewport.addEventListener("scroll", scheduleFitGameBoard);
+    }
+    if (window.screen.orientation) {
+      window.screen.orientation.addEventListener("change", scheduleFitGameBoard);
+    }
+    if ("serviceWorker" in navigator
+      && (location.protocol === "https:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname))) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
     window.setInterval(() => {
       updateWeeklySummary();
       updateTrainingTrend();
