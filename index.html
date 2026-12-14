@@ -1572,7 +1572,7 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin: 0 0 10px;
     }
 
@@ -1585,8 +1585,8 @@
     }
 
     .settings-choice .sound-button {
-      min-height: 34px;
-      padding: 0 14px;
+      min-height: 44px;
+      padding: 0 12px;
       border: 1px solid var(--line);
       border-radius: 999px;
     }
@@ -1720,18 +1720,35 @@
         display: grid;
         grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
         column-gap: 18px;
-        row-gap: 6px;
         align-content: start;
       }
 
-      body.in-game .game-topbar {
+      body.in-game .game-side {
         grid-column: 1;
-        margin-bottom: 2px;
+        grid-row: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      body.in-game .game-topbar {
+        margin-bottom: 6px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      body.in-game .topbar-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      body.in-game .topbar-actions > * + *::before {
+        margin-right: 4px;
       }
 
       body.in-game .game-heading {
-        grid-column: 1;
-        margin-bottom: 2px;
+        margin-bottom: 8px;
       }
 
       body.in-game .game-heading h2 {
@@ -1744,13 +1761,16 @@
       }
 
       body.in-game .target-prompt {
-        margin-top: 8px;
+        margin-top: 6px;
         padding: 6px 14px;
       }
 
       body.in-game .stats {
-        grid-column: 1;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      body.in-game .stats.is-survival {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       body.in-game .stat {
@@ -1762,19 +1782,25 @@
       }
 
       body.in-game .progress-track {
-        grid-column: 1;
-        margin: 0 0 4px;
+        margin: 0 0 6px;
       }
 
       body.in-game #flip-control {
-        grid-column: 1;
         margin: 0;
       }
 
-      body.in-game #number-grid {
+      body.in-game .number-grid {
         grid-column: 2;
-        grid-row: 1 / span 5;
+        grid-row: 1;
+        align-self: start;
+        justify-self: center;
         margin: 0 auto;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 560px) and (max-width: 720px) {
+      body.in-game .topbar-actions .local-badge {
+        display: none;
       }
     }
 
@@ -3026,46 +3052,48 @@
     </section>
 
     <section class="screen game-screen" id="game-screen" hidden>
-      <div class="topbar game-topbar">
-        <button class="back-button" id="leave-game" type="button">退出</button>
-        <div class="topbar-actions">
-          <button class="sound-button" id="pause-game" type="button">暂停</button>
-          <button class="sound-button" type="button" data-sound-toggle aria-pressed="true">音效：开</button>
-          <span class="local-badge" id="game-mode-badge">经典竞速</span>
+      <div class="game-side">
+        <div class="topbar game-topbar">
+          <button class="back-button" id="leave-game" type="button">退出</button>
+          <div class="topbar-actions">
+            <button class="sound-button" id="pause-game" type="button">暂停</button>
+            <button class="sound-button" type="button" data-sound-toggle aria-pressed="true">音效：开</button>
+            <span class="local-badge" id="game-mode-badge">经典竞速</span>
+          </div>
         </div>
-      </div>
-      <div class="game-heading">
-        <p class="eyebrow" id="game-eyebrow">经典竞速 · 5×5</p>
-        <h2 id="game-title">保持专注，依序寻找</h2>
-        <p id="game-instruction">从 1 开始，按从小到大的顺序点击所有数字</p>
-        <div class="target-prompt" id="target-prompt" hidden>
-          <span id="target-prompt-label">本轮目标</span>
-          <strong id="target-prompt-value"></strong>
+        <div class="game-heading">
+          <p class="eyebrow" id="game-eyebrow">经典竞速 · 5×5</p>
+          <h2 id="game-title">保持专注，依序寻找</h2>
+          <p id="game-instruction">从 1 开始，按从小到大的顺序点击所有数字</p>
+          <div class="target-prompt" id="target-prompt" hidden>
+            <span id="target-prompt-label">本轮目标</span>
+            <strong id="target-prompt-value"></strong>
+          </div>
         </div>
-      </div>
-      <div class="stats">
-        <div class="stat" id="time-stat">
-          <span>用时</span>
-          <strong id="time-display">00:00.00</strong>
+        <div class="stats">
+          <div class="stat" id="time-stat">
+            <span>用时</span>
+            <strong id="time-display">00:00.00</strong>
+          </div>
+          <div class="stat">
+            <span>错误</span>
+            <strong id="error-display">0</strong>
+          </div>
+          <div class="stat" id="lives-stat" hidden>
+            <span>生命</span>
+            <strong id="lives-display">3</strong>
+          </div>
+          <div class="stat" id="limit-stat">
+            <span id="limit-label">规格</span>
+            <strong id="limit-display">5×5</strong>
+          </div>
         </div>
-        <div class="stat">
-          <span>错误</span>
-          <strong id="error-display">0</strong>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill" id="progress-fill"></span>
         </div>
-        <div class="stat" id="lives-stat" hidden>
-          <span>生命</span>
-          <strong id="lives-display">3</strong>
+        <div class="flip-control" id="flip-control" hidden>
+          <button class="primary-button" id="flip-button" type="button">翻转</button>
         </div>
-        <div class="stat" id="limit-stat">
-          <span id="limit-label">规格</span>
-          <strong id="limit-display">5×5</strong>
-        </div>
-      </div>
-      <div class="progress-track" id="progress-track" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span class="progress-fill" id="progress-fill"></span>
-      </div>
-      <div class="flip-control" id="flip-control" hidden>
-        <button class="primary-button" id="flip-button" type="button">翻转</button>
       </div>
       <p class="sr-only" id="grid-keyboard-hint">使用方向键在格子间移动，按回车或空格选择，按 Escape 暂停。</p>
       <div class="number-grid is-locked" id="number-grid" role="group" aria-label="数字方格，共 25 格" aria-describedby="grid-keyboard-hint"></div>
@@ -3166,14 +3194,14 @@
         <button class="sound-button" type="button" data-survival-lives="1" aria-pressed="false">1 命</button>
       </div>
       <p class="home-note settings-hint">减弱动画会关闭结算淡入、格子回弹与用时滚动；规则提示控制娱乐玩法开局前的说明；生存规则下每次点错或超时扣 1 条命，生命归零立即结束。</p>
-      <div class="settings-choice">
-        <span class="choice-label">格子大小</span>
+      <div class="settings-choice" role="group" aria-labelledby="grid-size-label">
+        <span class="choice-label" id="grid-size-label">格子大小</span>
         <button class="sound-button" type="button" data-grid-size="small" aria-pressed="false">小</button>
         <button class="sound-button is-selected" type="button" data-grid-size="standard" aria-pressed="true">标准</button>
         <button class="sound-button" type="button" data-grid-size="large" aria-pressed="false">大</button>
       </div>
-      <div class="settings-choice">
-        <span class="choice-label">数字字号</span>
+      <div class="settings-choice" role="group" aria-labelledby="cell-font-label">
+        <span class="choice-label" id="cell-font-label">数字字号</span>
         <button class="sound-button" type="button" data-cell-font="small" aria-pressed="false">小</button>
         <button class="sound-button is-selected" type="button" data-cell-font="standard" aria-pressed="true">标准</button>
         <button class="sound-button" type="button" data-cell-font="large" aria-pressed="false">大</button>
@@ -4140,16 +4168,19 @@
     function applyDisplayPreferences() {
       document.body.dataset.gridSize = gridSizePref;
       document.body.dataset.cellFont = cellFontPref;
+      // body 也带 data-* 属性，清理历史遗留的按钮状态，避免被误当成选项
+      document.body.classList.remove("is-selected");
+      document.body.removeAttribute("aria-pressed");
       const wakeButton = document.getElementById("wake-toggle");
       wakeButton.textContent = wakeLockEnabled ? "屏幕常亮：开" : "屏幕常亮：关";
       wakeButton.setAttribute("aria-pressed", String(wakeLockEnabled));
       wakeButton.setAttribute("aria-label", wakeLockEnabled ? "关闭屏幕常亮" : "开启屏幕常亮");
-      document.querySelectorAll("[data-grid-size]").forEach((button) => {
+      document.querySelectorAll(".settings-choice button[data-grid-size]").forEach((button) => {
         const selected = button.dataset.gridSize === gridSizePref;
         button.classList.toggle("is-selected", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
-      document.querySelectorAll("[data-cell-font]").forEach((button) => {
+      document.querySelectorAll(".settings-choice button[data-cell-font]").forEach((button) => {
         const selected = button.dataset.cellFont === cellFontPref;
         button.classList.toggle("is-selected", selected);
         button.setAttribute("aria-pressed", String(selected));
@@ -6492,14 +6523,15 @@
       const landscape = document.body.classList.contains("in-game")
         && window.matchMedia("(orientation: landscape) and (max-height: 560px)").matches;
       if (landscape) {
-        const screenStyle = window.getComputedStyle(screen);
-        const columns = screenStyle.gridTemplateColumns.split(" ")
-          .map((value) => parseFloat(value))
-          .filter((value) => Number.isFinite(value));
-        const columnGap = parseFloat(screenStyle.columnGap) || 0;
+        const side = document.querySelector(".game-side");
+        const screenWidth = screen.clientWidth;
+        const columnGap = parseFloat(window.getComputedStyle(screen).columnGap) || 0;
+        const sideWidth = side ? side.getBoundingClientRect().width : 0;
+        const rightWidth = screenWidth - sideWidth - columnGap;
         // 横屏两栏时，棋盘只能用右栏宽度，而不是整个游戏页宽度
-        const rightWidth = screen.clientWidth - (columns[0] || 0) - columnGap;
-        if (rightWidth > 0) maxWidth = Math.min(rightWidth, maxWidthCap);
+        maxWidth = Number.isFinite(rightWidth) && rightWidth > 0
+          ? Math.min(rightWidth, maxWidthCap)
+          : Math.min(screenWidth, maxWidthCap);
       }
       const top = grid.getBoundingClientRect().top + window.scrollY;
       const available = window.innerHeight + window.scrollY - top - bottomSpace;
@@ -8428,14 +8460,14 @@
       syncWakeLock();
     });
 
-    document.querySelectorAll("[data-grid-size]").forEach((button) => {
+    document.querySelectorAll(".settings-choice button[data-grid-size]").forEach((button) => {
       button.addEventListener("click", () => {
         gridSizePref = button.dataset.gridSize;
         persistDisplayPreference();
       });
     });
 
-    document.querySelectorAll("[data-cell-font]").forEach((button) => {
+    document.querySelectorAll(".settings-choice button[data-cell-font]").forEach((button) => {
       button.addEventListener("click", () => {
         cellFontPref = button.dataset.cellFont;
         persistDisplayPreference();
