@@ -1615,6 +1615,20 @@
       transition: width 180ms ease;
     }
 
+    .board-notice {
+      width: fit-content;
+      margin: 0 auto 12px;
+      padding: 8px 18px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
     .number-grid {
       --grid-size: 5;
       width: min(100%, 560px);
@@ -2382,6 +2396,236 @@
       margin-top: 4px;
     }
 
+    /* 结算卡：固定头部 + 可收缩内容 + 固定底部操作 */
+    #result-overlay {
+      align-items: start;
+    }
+
+    #result-overlay .result-card-game {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 700px);
+      max-height: calc(100dvh - 48px);
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .result-head {
+      flex: none;
+      padding: 26px 30px 0;
+    }
+
+    .result-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 30px;
+    }
+
+    .result-foot {
+      flex: none;
+      padding: 12px 30px 18px;
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .result-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      text-align: center;
+    }
+
+    #result-overlay .heat-map {
+      width: min(240px, 28dvh, 62vw, 100%);
+      margin: 14px auto 8px;
+    }
+
+    .result-visual .heat-note {
+      margin-bottom: 14px;
+    }
+
+    .result-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin-top: 2px;
+    }
+
+    .result-links .text-button {
+      min-height: 40px;
+    }
+
+    #result-overlay .result-actions {
+      margin-top: 0;
+    }
+
+    #result-overlay .result-home,
+    #result-overlay .result-share {
+      margin: 0;
+    }
+
+    @media (min-width: 780px) {
+      .result-columns {
+        grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+        column-gap: 26px;
+        align-items: start;
+        text-align: left;
+      }
+
+      .result-visual .heat-note {
+        text-align: center;
+      }
+    }
+
+    /* 手机与矮屏：压缩纵向占用，尽量一屏看全 */
+    @media (max-width: 620px) {
+      #result-overlay {
+        padding: 16px;
+      }
+
+      #result-overlay .result-card-game {
+        max-height: calc(100dvh - 32px);
+      }
+
+      .result-head {
+        padding: 18px 18px 0;
+      }
+
+      #result-overlay .result-head h2 {
+        margin-bottom: 6px;
+        font-size: 22px;
+      }
+
+      .result-head .eyebrow {
+        margin-bottom: 2px;
+      }
+
+      #result-overlay .result-praise {
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+
+      .result-body {
+        padding: 0 18px;
+      }
+
+      #result-overlay .heat-map {
+        width: min(220px, 26dvh, 58vw, 100%);
+        margin: 8px auto 6px;
+      }
+
+      .result-visual .heat-note {
+        margin-bottom: 8px;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      #result-overlay .result-description {
+        min-height: 0;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      #result-overlay .result-stars {
+        margin-bottom: 2px;
+        font-size: 17px;
+      }
+
+      #result-overlay .result-stats {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      #result-overlay .result-stat {
+        padding: 8px 10px;
+      }
+
+      #result-overlay .result-stat strong {
+        font-size: 17px;
+      }
+
+      #result-overlay .result-rating {
+        margin: -2px 0 10px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      #result-overlay .training-feedback {
+        margin: 0 0 10px;
+        padding-top: 8px;
+      }
+
+      #result-overlay .training-metrics strong {
+        margin-top: 2px;
+        font-size: 14px;
+      }
+
+      #result-overlay .training-feedback p {
+        margin-top: 6px;
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      #result-overlay .result-unlocks {
+        margin: 0 0 10px;
+        padding: 8px 10px;
+      }
+
+      #result-overlay .unlock-heading {
+        margin-bottom: 6px;
+        font-size: 10px;
+      }
+
+      #result-overlay .unlock-list {
+        grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+        gap: 6px 10px;
+      }
+
+      #result-overlay .unlock-text strong {
+        font-size: 12.5px;
+      }
+
+      #result-overlay .unlock-text span {
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      #result-overlay .unlock-mark {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+      }
+
+      .result-foot {
+        padding: 8px 18px 12px;
+      }
+
+      #result-overlay .result-actions {
+        gap: 8px;
+      }
+
+      .result-links {
+        gap: 0 14px;
+      }
+
+      .result-links .text-button {
+        min-height: 36px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 620px) and (max-height: 720px) {
+      #result-overlay .unlock-text span {
+        display: none;
+      }
+    }
+
     .rules-card {
       max-height: calc(100dvh - 48px);
       overflow-y: auto;
@@ -2781,6 +3025,14 @@
           </span>
           <span class="mode-go" id="daily-go">开始今日</span>
         </button>
+        <button class="mode-row" type="button" data-open-mode="endless">
+          <span class="mode-num">五</span>
+          <span class="mode-body">
+            <strong>无尽模式</strong>
+            <em>从 3×3 开始，每完成两盘升一档，三条命用完结束。</em>
+          </span>
+          <span class="mode-go">开始挑战</span>
+        </button>
       </div>
     </section>
 
@@ -3091,6 +3343,7 @@
         <div class="progress-track" id="progress-track" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span class="progress-fill" id="progress-fill"></span>
         </div>
+        <div class="board-notice" id="board-notice" role="status" hidden></div>
         <div class="flip-control" id="flip-control" hidden>
           <button class="primary-button" id="flip-button" type="button">翻转</button>
         </div>
@@ -3122,39 +3375,53 @@
   </div>
 
   <div class="overlay" id="result-overlay" hidden>
-    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
-      <p class="eyebrow" id="result-eyebrow">挑战完成</p>
-      <h2 id="result-title">挑战完成</h2>
-      <p class="result-praise" id="result-praise"></p>
-      <p class="result-description" id="result-description"></p>
-      <div class="result-stars" id="result-stars" hidden></div>
-      <div class="heat-map" id="heat-map"></div>
-      <p class="heat-note" id="heat-note"></p>
-      <div class="result-stats">
-        <div class="result-stat"><span>完成用时</span><strong id="result-time">00:00.00</strong></div>
-        <div class="result-stat"><span>错误次数</span><strong id="result-errors">0</strong></div>
+    <div class="result-card result-card-game" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="result-head">
+        <p class="eyebrow" id="result-eyebrow">挑战完成</p>
+        <h2 id="result-title">挑战完成</h2>
+        <p class="result-praise" id="result-praise"></p>
+        <div class="result-stars" id="result-stars" hidden></div>
       </div>
-      <p class="result-rating" id="result-rating" hidden></p>
-      <div class="training-feedback" id="training-feedback">
-        <div class="training-metrics">
-          <span>命中率<strong id="feedback-accuracy">—</strong></span>
-          <span>平均每格<strong id="feedback-average">—</strong></span>
-          <span>最慢查找<strong id="feedback-slowest">—</strong></span>
+      <div class="result-body">
+        <div class="result-columns">
+          <div class="result-visual">
+            <div class="heat-map" id="heat-map"></div>
+            <p class="heat-note" id="heat-note"></p>
+          </div>
+          <div class="result-detail">
+            <p class="result-description" id="result-description"></p>
+            <div class="result-stats">
+              <div class="result-stat"><span>完成用时</span><strong id="result-time">00:00.00</strong></div>
+              <div class="result-stat"><span>错误次数</span><strong id="result-errors">0</strong></div>
+            </div>
+            <p class="result-rating" id="result-rating" hidden></p>
+            <div class="training-feedback" id="training-feedback">
+              <div class="training-metrics">
+                <span>命中率<strong id="feedback-accuracy">—</strong></span>
+                <span>平均每格<strong id="feedback-average">—</strong></span>
+                <span>最慢查找<strong id="feedback-slowest">—</strong></span>
+              </div>
+              <p id="feedback-trend" class="feedback-trend" hidden></p>
+              <p id="feedback-advice"></p>
+            </div>
+            <div class="result-unlocks" id="result-achievements" hidden>
+              <p class="unlock-heading"><span aria-hidden="true">★</span>成就解锁</p>
+              <div class="unlock-list" id="result-unlock-list"></div>
+            </div>
+            <p class="result-rating" id="result-debug" hidden></p>
+          </div>
         </div>
-        <p id="feedback-trend" class="feedback-trend" hidden></p>
-        <p id="feedback-advice"></p>
       </div>
-      <div class="result-unlocks" id="result-achievements" hidden>
-        <p class="unlock-heading"><span aria-hidden="true">★</span>成就解锁</p>
-        <div class="unlock-list" id="result-unlock-list"></div>
+      <div class="result-foot">
+        <div class="result-actions">
+          <button class="primary-button" id="result-primary" type="button">再来一局</button>
+          <button class="secondary-button" id="result-secondary" type="button">选择规格</button>
+        </div>
+        <div class="result-links">
+          <button class="text-button result-share" id="result-share" type="button">分享成绩</button>
+          <button class="text-button result-home" type="button" data-go-home>返回首页</button>
+        </div>
       </div>
-      <p class="result-rating" id="result-debug" hidden></p>
-      <div class="result-actions">
-        <button class="primary-button" id="result-primary" type="button">再来一局</button>
-        <button class="secondary-button" id="result-secondary" type="button">选择规格</button>
-      </div>
-      <button class="text-button result-share" id="result-share" type="button">分享成绩</button>
-      <button class="text-button result-home" type="button" data-go-home>返回首页</button>
     </div>
   </div>
 
@@ -3809,7 +4076,7 @@
         simple.push({ text: `${result + b} − ${b}`, weight: b === 1 ? 1 : 3 });
       }
 
-      if (size >= 5 && tier !== "easy") {
+      if (tier !== "easy") {
         for (let a = 2; a <= 9; a += 1) {
           if (result % a !== 0) continue;
           const b = result / a;
@@ -3818,7 +4085,7 @@
         }
       }
 
-      if (size >= 5 && tier === "mixed") {
+      if (tier === "mixed") {
         for (let a = 2; a <= 9; a += 1) {
           for (let b = 2; b <= 9; b += 1) {
             const product = a * b;
@@ -3845,9 +4112,13 @@
         }
       }
 
-      // 标准/混合档优先抽乘法与两步算式，保证“混入”不是摆设
-      if (steps.length && Math.random() < 0.55) return pickWeightedExpression(steps);
-      if (multiply.length && Math.random() < (tier === "mixed" ? 0.45 : 0.55)) {
+      // 标准/混合档优先抽乘法与两步算式，保证“混入”不是摆设；
+      // 小棋盘可用的乘法结果少，抽中概率调高，避免整局只有加减
+      const smallBoard = size < 5;
+      if (steps.length && Math.random() < (smallBoard ? 0.7 : 0.55)) {
+        return pickWeightedExpression(steps);
+      }
+      if (multiply.length && Math.random() < (smallBoard ? 0.9 : (tier === "mixed" ? 0.45 : 0.55))) {
         return pickWeightedExpression(multiply);
       }
       const pool = simple.concat(multiply, steps);
@@ -3930,6 +4201,9 @@
     const DISPLAY_KEY = "fangcun-between-display-v1";
     const DISPLAY_SIZES = ["small", "standard", "large"];
     const GRID_MAX_WIDTH = { small: 480, standard: 560, large: 640 };
+    const ENDLESS_LIVES = 3;
+    const ENDLESS_START_SIZE = 3;
+    const ENDLESS_MAX_SIZE = 8;
     const SURVIVAL_GRACE_SECONDS = 10;
     const SAMPLES_KEY = "samples";
     const CAMPAIGN_VERSION = 4;
@@ -3994,6 +4268,7 @@
     let countdownTimeout = null;
     let resultTimeout = null;
     let resultTimeFrame = null;
+    let endlessSwitchTimeout = null;
     let flipTimeout = null;
     let flipRemaining = 0;
     let flipEndsAt = 0;
@@ -4086,6 +4361,11 @@
       calcOrder: [],
       calcIndex: 0,
       calcExpr: "",
+      endlessBoard: 1,
+      endlessCleared: 0,
+      endlessSteps: 0,
+      endlessSwitching: false,
+      endlessQueuedSize: 0,
       timeLimit: 0,
       duoRedNext: 1,
       duoBlackNext: 0,
@@ -4364,6 +4644,7 @@
     function createDefaultSave() {
       return {
         classicBest: {},
+        endlessBest: { boards: 0, time: 0, errors: 0 },
         campaign: { version: CAMPAIGN_VERSION, unlocked: 1, levels: {} },
         funFlipUnlocked: createSizeUnlocks(),
         funChallengeUnlocked: {
@@ -4384,7 +4665,7 @@
       if (!Array.isArray(records)) return [];
       return records.slice(0, HISTORY_LIMIT).map((record) => {
         if (!record || typeof record !== "object") return null;
-        const mode = ["classic", "campaign", "fun", "daily"].includes(record.mode) ? record.mode : null;
+        const mode = ["classic", "campaign", "fun", "daily", "endless"].includes(record.mode) ? record.mode : null;
         const size = Number(record.size);
         const time = Number(record.time);
         const at = typeof record.at === "string" && Number.isFinite(Date.parse(record.at)) ? record.at : "";
@@ -4480,12 +4761,24 @@
           };
         });
         const history = normalizeHistory(parsed.history);
+        const sourceEndlessBest = parsed.endlessBest && typeof parsed.endlessBest === "object"
+          ? parsed.endlessBest
+          : {};
+        const endlessBoards = Math.max(0, Math.floor(Number(sourceEndlessBest.boards) || 0));
+        const endlessTime = Number(sourceEndlessBest.time);
+        const endlessErrors = Number(sourceEndlessBest.errors);
+        const endlessBest = {
+          boards: endlessBoards,
+          time: Number.isFinite(endlessTime) && endlessTime >= 0 ? endlessTime : 0,
+          errors: Number.isFinite(endlessErrors) && endlessErrors >= 0 ? Math.floor(endlessErrors) : 0
+        };
         const savedSteps = Number(parsed.stats?.steps);
         const savedErrors = Number(parsed.stats?.errors);
         const hasClickStats = Number.isFinite(savedSteps) && savedSteps >= 0
           && Number.isFinite(savedErrors) && savedErrors >= 0;
         const normalized = {
           classicBest,
+          endlessBest,
           campaign: {
             version: CAMPAIGN_VERSION,
             unlocked: campaignOutdated
@@ -4621,7 +4914,7 @@
         success,
         time: state.elapsed,
         errors: state.errors,
-        steps: state.step
+        steps: state.mode === "endless" ? state.endlessSteps + state.step : state.step
       });
       saveData.history = saveData.history.slice(0, HISTORY_LIMIT);
     }
@@ -4844,7 +5137,7 @@
         const stamp = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")} ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
         const name = record.mode === "fun"
           ? FUN_VARIANTS[record.variant]
-          : (record.mode === "campaign" ? `闯关第 ${record.levelId} 关` : (record.mode === "daily" ? "每日挑战" : "经典竞速"));
+          : (record.mode === "campaign" ? `闯关第 ${record.levelId} 关` : (record.mode === "daily" ? "每日挑战" : (record.mode === "endless" ? "无尽模式" : "经典竞速")));
         const item = document.createElement("div");
         item.className = "training-log-item";
         const detail = document.createElement("span");
@@ -4933,12 +5226,15 @@
     function buildShareText() {
       const modeName = state.mode === "fun"
         ? FUN_VARIANTS[state.variant]
-        : (state.mode === "campaign" ? `闯关第 ${state.levelId} 关` : (state.mode === "daily" ? "每日挑战" : "经典竞速"));
-      const lines = [
-        `方寸之间 · ${modeName}`,
-        `${document.getElementById("result-title").textContent}｜${state.size}×${state.size}`,
-        `用时 ${formatTime(state.elapsed)} · 错误 ${state.errors} 次`
-      ];
+        : (state.mode === "campaign" ? `闯关第 ${state.levelId} 关` : (state.mode === "daily" ? "每日挑战" : (state.mode === "endless" ? "无尽模式" : "经典竞速")));
+      const lines = [`方寸之间 · ${modeName}`];
+      if (state.mode === "endless") {
+        lines.push(`已通关 ${state.endlessCleared} 盘｜最后一盘 ${state.size}×${state.size}`);
+        lines.push(`总用时 ${formatTime(state.elapsed)} · 总错误 ${state.errors} 次`);
+      } else {
+        lines.push(`${document.getElementById("result-title").textContent}｜${state.size}×${state.size}`);
+        lines.push(`用时 ${formatTime(state.elapsed)} · 错误 ${state.errors} 次`);
+      }
       if (state.mode === "campaign" && state.step >= state.size * state.size) {
         lines.push(document.getElementById("result-stars").textContent);
       }
@@ -5031,7 +5327,7 @@
 
         const modeName = state.mode === "fun"
           ? FUN_VARIANTS[state.variant]
-          : (state.mode === "campaign" ? `闯关第 ${state.levelId} 关` : (state.mode === "daily" ? "每日挑战" : "经典竞速"));
+          : (state.mode === "campaign" ? `闯关第 ${state.levelId} 关` : (state.mode === "daily" ? "每日挑战" : (state.mode === "endless" ? "无尽模式" : "经典竞速")));
         const title = document.getElementById("result-title").textContent;
         const stars = document.getElementById("result-stars").hidden
           ? ""
@@ -5246,7 +5542,7 @@
         const clock = `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`;
         const modeText = record.mode === "fun"
           ? `娱乐·${FUN_VARIANTS[record.variant] || "玩法"}`
-          : (record.mode === "campaign" ? `闯关第 ${record.levelId} 关` : (record.mode === "daily" ? "每日挑战" : "经典竞速"));
+          : (record.mode === "campaign" ? `闯关第 ${record.levelId} 关` : (record.mode === "daily" ? "每日挑战" : (record.mode === "endless" ? "无尽模式" : "经典竞速")));
         const taps = record.steps + record.errors;
         rows.push([
           index + 1,
@@ -5381,13 +5677,16 @@
       clearInterval(countdownInterval);
       clearTimeout(countdownTimeout);
       clearTimeout(resultTimeout);
+      clearTimeout(endlessSwitchTimeout);
       if (resultTimeFrame !== null) cancelAnimationFrame(resultTimeFrame);
       clearFlipWork();
       timerInterval = null;
       countdownInterval = null;
       countdownTimeout = null;
       resultTimeout = null;
+      endlessSwitchTimeout = null;
       resultTimeFrame = null;
+      document.getElementById("board-notice").hidden = true;
       countdownOverlay.hidden = true;
       pauseOverlay.hidden = true;
       pausedPhase = null;
@@ -5788,13 +6087,13 @@
         list.appendChild(button);
       });
       const total = funSelection.size * funSelection.size;
-      const sizeNote = funSelection.size >= 5
-        ? (funSelection.calcTier === "mixed"
-          ? "会混入表内乘法、两步运算与括号"
-          : (funSelection.calcTier === "standard" ? "会混入表内乘法" : "只出加减"))
-        : "只用加减，结果保持在 1 到 " + total;
+      const sizeNote = funSelection.calcTier === "mixed"
+        ? "会混入表内乘法、两步运算与括号"
+        : (funSelection.calcTier === "standard"
+          ? "结果允许时会混入表内乘法"
+          : "只出加减");
       document.getElementById("calc-rule").textContent =
-        `${funSelection.size}×${funSelection.size} 共 ${total} 个算式，数字顺序随机且每个只用一次；${sizeNote}。点错只记错误，算式不变。`;
+        `${funSelection.size}×${funSelection.size} 共 ${total} 个算式，数字顺序随机且每个只用一次；${sizeNote}，结果保持在 1 到 ${total}。点错只记错误，算式不变。`;
     }
 
     function renderTimedSummary() {
@@ -6556,6 +6855,68 @@
       });
     }
 
+    function getEndlessSize(cleared) {
+      return Math.min(ENDLESS_MAX_SIZE, ENDLESS_START_SIZE + Math.floor(cleared / 2));
+    }
+
+    function startEndless() {
+      startGame("endless", ENDLESS_START_SIZE);
+    }
+
+    function updateEndlessHud() {
+      document.getElementById("game-eyebrow").textContent =
+        `无尽模式 · 第 ${state.endlessBoard} 盘 · ${state.size}×${state.size}`;
+      document.getElementById("limit-label").textContent = "进度";
+      document.getElementById("limit-display").textContent =
+        `第 ${state.endlessBoard} 盘 · ${state.size}×${state.size}`;
+    }
+
+    function completeEndlessBoard() {
+      if (state.mode !== "endless" || state.status !== "playing") return;
+      state.endlessCleared += 1;
+      state.endlessSteps += state.step;
+      const nextSize = getEndlessSize(state.endlessCleared);
+      state.endlessBoard += 1;
+      state.endlessSwitching = true;
+      grid.classList.add("is-locked");
+      const notice = document.getElementById("board-notice");
+      notice.textContent = `第 ${state.endlessBoard} 盘 · ${nextSize}×${nextSize}`;
+      notice.hidden = false;
+      announcer.textContent = `第 ${state.endlessCleared} 盘完成，下一盘 ${nextSize}×${nextSize}`;
+      playSound("complete");
+      clearTimeout(endlessSwitchTimeout);
+      endlessSwitchTimeout = window.setTimeout(() => finalizeEndlessBoard(nextSize), 950);
+    }
+
+    function finalizeEndlessBoard(nextSize) {
+      endlessSwitchTimeout = null;
+      if (state.mode !== "endless" || state.status === "finished") return;
+      // 暂停期间不切盘，等恢复后再继续
+      if (state.status !== "playing") {
+        state.endlessQueuedSize = nextSize;
+        return;
+      }
+      state.endlessSwitching = false;
+      state.endlessQueuedSize = 0;
+      document.getElementById("board-notice").hidden = true;
+      state.size = nextSize;
+      state.step = 0;
+      state.expected = 1;
+      state.path = [];
+      state.wrongs = [];
+      state.lastClickAt = performance.now();
+      gridPitchTick = 0;
+      progressFill.style.width = "0%";
+      progressFill.parentElement.setAttribute("aria-valuenow", "0");
+      renderGrid(nextSize);
+      grid.classList.remove("is-locked", "is-counting");
+      errorDisplay.textContent = String(state.errors);
+      updateEndlessHud();
+      fitGameBoard();
+      scheduleFitGameBoard();
+      announcer.textContent = `开始第 ${state.endlessBoard} 盘，${nextSize}×${nextSize}。剩余 ${state.lives} 条命`;
+    }
+
     function startGame(mode, size, levelId = null, funConfig = null) {
       clearAsyncWork();
       const currentSession = sessionId;
@@ -6567,6 +6928,7 @@
       const isBeat = isFun && funConfig?.variant === "beat";
       const isDual = isFun && funConfig?.variant === "dual";
       const isCalc = isFun && funConfig?.variant === "calc";
+      const isEndless = mode === "endless";
       const hasFunStages = isFun && (funConfig?.variant === "bank" || funConfig?.variant === "duo");
 
       state.mode = mode;
@@ -6601,8 +6963,13 @@
       }
       state.comboErrors = 0;
       state.recovering = false;
-      state.survival = survivalEnabled;
-      state.lives = survivalEnabled ? survivalLives : 0;
+      state.survival = isEndless ? true : survivalEnabled;
+      state.lives = isEndless ? ENDLESS_LIVES : (survivalEnabled ? survivalLives : 0);
+      state.endlessBoard = 1;
+      state.endlessCleared = 0;
+      state.endlessSteps = 0;
+      state.endlessSwitching = false;
+      state.endlessQueuedSize = 0;
       state.limitBonus = 0;
       state.failReason = null;
       state.calcTier = isCalc ? (funConfig.calcTier || "standard") : null;
@@ -6673,7 +7040,8 @@
       resultOverlay.hidden = true;
       errorDisplay.textContent = "0";
       timeDisplay.textContent = state.timeLimit > 0 ? formatTime(state.timeLimit) : "00:00.00";
-      timeStat.querySelector("span").textContent = state.timeLimit > 0 ? "剩余" : "用时";
+      timeStat.querySelector("span").textContent = isEndless ? "总用时" : (state.timeLimit > 0 ? "剩余" : "用时");
+      document.getElementById("board-notice").hidden = true;
       timeStat.classList.remove("is-urgent");
       limitStat.classList.remove("is-urgent");
       updateLivesHud();
@@ -6691,16 +7059,18 @@
       const classicBest = mode === "classic" ? saveData.classicBest[size] : null;
       document.getElementById("game-mode-badge").textContent = mode === "classic"
         ? "经典竞速"
-        : (mode === "daily" ? "每日挑战" : (isFun ? "娱乐模式" : `第 ${levelId} 关`));
+        : (mode === "endless" ? "无尽模式" : (mode === "daily" ? "每日挑战" : (isFun ? "娱乐模式" : `第 ${levelId} 关`)));
       gameEyebrow.hidden = mode === "campaign";
       gameEyebrow.textContent = isFun
         ? `娱乐模式 · ${size}×${size}`
-        : (mode === "daily"
-          ? `每日挑战 · ${size}×${size} · ${dateKey().slice(5)}`
-          : (classicBest
-            ? `经典竞速 · ${size}×${size} · 最佳 ${formatTime(classicBest.time)}`
-            : `经典竞速 · ${size}×${size}`));
-      gameTitle.textContent = isFun ? FUN_VARIANTS[state.variant] : "保持专注，依序寻找";
+        : (mode === "endless"
+          ? `无尽模式 · 第 ${state.endlessBoard} 盘 · ${size}×${size}`
+          : (mode === "daily"
+            ? `每日挑战 · ${size}×${size} · ${dateKey().slice(5)}`
+            : (classicBest
+              ? `经典竞速 · ${size}×${size} · 最佳 ${formatTime(classicBest.time)}`
+              : `经典竞速 · ${size}×${size}`)));
+      gameTitle.textContent = isFun ? FUN_VARIANTS[state.variant] : (mode === "endless" ? "无尽模式" : "保持专注，依序寻找");
       gameInstruction.hidden = false;
       if (isFun) {
         let instruction = FUN_INSTRUCTIONS[state.variant];
@@ -6722,6 +7092,8 @@
           instruction = `第 ${state.challengeStage} 阶段 · 限时 ${state.timeLimit} 秒，红色递增、黑色递减，交替点击`;
         }
         gameInstruction.textContent = instruction;
+      } else if (mode === "endless") {
+        gameInstruction.textContent = "从 3×3 开始，每完成两盘升一档；点错扣 1 条命，三条命用完结束。";
       } else if (mode === "campaign") {
         gameInstruction.textContent = levelId === 1
           ? `从 1 开始依序点击 · 3★ ≤ ${level.three} 秒 · 2★ ≤ ${level.two} 秒`
@@ -6730,7 +7102,10 @@
         gameInstruction.textContent = "从 1 开始，按从小到大的顺序点击所有数字";
       }
 
-      if (mode === "daily") {
+      if (mode === "endless") {
+        document.getElementById("limit-label").textContent = "进度";
+        limitDisplay.textContent = `第 ${state.endlessBoard} 盘 · ${size}×${size}`;
+      } else if (mode === "daily") {
         document.getElementById("limit-label").textContent = "连续";
         limitDisplay.textContent = `${saveData.daily.streak} 天`;
       } else if (mode === "campaign") {
@@ -6765,16 +7140,9 @@
         document.getElementById("limit-label").textContent = "档位";
         limitDisplay.textContent = getCalcTierConfig(state.calcTier).name;
       }
-      if (isDual) {
-        document.getElementById("target-prompt").hidden = false;
-        if (state.dualHide) hideDualPrompt();
-        else showDualPrompt();
-        updateDualStatus();
-      } else if (isCalc) {
-        updateCalcPrompt();
-      } else {
-        document.getElementById("target-prompt").hidden = true;
-      }
+      // 倒计时阶段先隐藏目标提示，正式开始后再显示，避免提前算出答案
+      document.getElementById("target-prompt").hidden = true;
+      if (isDual) updateDualStatus();
       if (isFun && state.variant === "shuffle") {
         document.getElementById("limit-label").textContent = "重排";
         limitDisplay.textContent = `${state.shuffles} 次`;
@@ -6841,6 +7209,10 @@
             showDualPrompt();
             updateDualStatus();
             announcer.textContent = `本轮目标 ${getDualTargetsText(state.targetPair)}`;
+          }
+          if (state.mode === "fun" && state.variant === "calc") {
+            updateCalcPrompt();
+            announcer.textContent = `算式 ${state.calcExpr}`;
           }
           updateFlipControl();
           startFlipCycle();
@@ -7246,6 +7618,7 @@
       const cell = event.target.closest(".number-cell");
       if (!cell || state.status !== "playing" || cell.getAttribute("aria-disabled") === "true") return;
       if (cell.dataset.swapPending === "true") return;
+      if (state.endlessSwitching) return;
       updateTimer();
       if (state.status !== "playing") return;
 
@@ -7302,7 +7675,8 @@
           : `正确，已找到 ${state.step} / ${total}`;
         if (state.step >= state.size * state.size) {
           updateTimer();
-          finishGame(true);
+          if (state.mode === "endless") completeEndlessBoard();
+          else finishGame(true);
         } else {
           if (state.variant === "beat") {
             resetBeatDeadline(state.step);
@@ -7524,7 +7898,7 @@
       state.status = "finished";
       syncWakeLock();
       saveData.stats.totalGames += 1;
-      saveData.stats.steps += state.step;
+      saveData.stats.steps += state.mode === "endless" ? state.endlessSteps + state.step : state.step;
       saveData.stats.errors += state.errors;
       recordWeeklyGame(success);
       recordTrainingGame(success);
@@ -7554,6 +7928,8 @@
       shareButton.hidden = state.mode === "daily";
       shareButton.disabled = false;
       shareButton.textContent = "分享成绩";
+      document.querySelector("#result-time").previousElementSibling.textContent = "完成用时";
+      document.querySelector("#result-errors").previousElementSibling.textContent = "错误次数";
 
       if (state.mode === "fun") {
         const variantName = FUN_VARIANTS[state.variant];
@@ -7708,6 +8084,36 @@
           if (!isNewRecord) description += `本模式最佳 ${formatTime(funBest.time)}。`;
           persistSave();
         }
+      } else if (state.mode === "endless") {
+        const previousBest = saveData.endlessBest;
+        const betterThanBest = !previousBest
+          || state.endlessCleared > previousBest.boards
+          || (state.endlessCleared === previousBest.boards
+            && (previousBest.time === 0 || state.elapsed < previousBest.time));
+        isNewRecord = state.endlessCleared > 0 && betterThanBest;
+        if (isNewRecord) {
+          saveData.endlessBest = {
+            boards: state.endlessCleared,
+            time: state.elapsed,
+            errors: state.errors
+          };
+          persistSave();
+        }
+        const recordBest = saveData.endlessBest;
+        document.getElementById("result-eyebrow").textContent = "无尽模式";
+        document.getElementById("result-title").textContent = "无尽挑战结束";
+        document.getElementById("result-primary").textContent = "再来一局";
+        document.getElementById("result-secondary").textContent = "返回首页";
+        document.querySelector("#result-overlay .result-home").hidden = true;
+        document.querySelector("#result-time").previousElementSibling.textContent = "总用时";
+        document.querySelector("#result-errors").previousElementSibling.textContent = "总错误";
+        resultRating.hidden = false;
+        resultRating.textContent = recordBest && recordBest.boards > 0
+          ? `最佳纪录 ${recordBest.boards} 盘 · ${formatTime(recordBest.time)} · ${recordBest.errors} 次错误`
+          : "还没有最佳纪录，下一次就是起点。";
+        description = state.endlessCleared > 0
+          ? `已通关 ${state.endlessCleared} 盘，止步第 ${state.endlessBoard} 盘（${state.size}×${state.size}）。`
+          : `第 1 盘 ${state.size}×${state.size} 未完成，三条命已经用完。`;
       } else if (state.mode === "classic") {
         const previous = saveData.classicBest[state.size];
         isNewRecord = success && (!previous || state.elapsed < previous.time);
@@ -7779,7 +8185,7 @@
         }
       }
 
-      if (state.survival && !success) {
+      if (state.survival && !success && state.mode !== "endless") {
         const total = state.size * state.size;
         document.getElementById("result-title").textContent = "生命耗尽";
         resultRating.hidden = true;
@@ -7829,6 +8235,11 @@
           ? `还差 ${delta.toFixed(2)} 秒就追平最佳，再来一局。`
           : `比最佳慢 ${delta.toFixed(2)} 秒，先找回节奏。`;
       }
+      if (state.mode === "endless") {
+        praise = isNewRecord
+          ? "刷新无尽纪录！"
+          : `通过 ${state.endlessCleared} 盘，下一次再往上顶一档。`;
+      }
       document.getElementById("result-praise").textContent = praise;
       const resultDescription = document.getElementById("result-description");
       resultDescription.textContent = description;
@@ -7845,7 +8256,9 @@
       document.getElementById("heat-map").innerHTML = buildHeatMapArt({
         path: state.path, size: state.size, cols: heatCols
       });
-      document.getElementById("heat-note").textContent = "每格数字表示找到它所用的秒数，颜色越深，表示这一格找得越久。";
+      document.getElementById("heat-note").textContent = state.mode === "endless"
+        ? `热力图只统计最后一盘（第 ${state.endlessBoard} 盘 · ${state.size}×${state.size}）。`
+        : "每格数字表示找到它所用的秒数，颜色越深，表示这一格找得越久。";
 
       // 标题字距：以该规格 3★ 阈值的两倍为分母，0 表示慢、1 表示快
       const benchmarkLevel = state.mode === "campaign"
@@ -7871,10 +8284,13 @@
         const card = resultOverlay.querySelector(".result-card");
         card.classList.remove("is-entering");
         resultOverlay.hidden = false;
+        resultOverlay.scrollTop = 0;
+        const resultBody = resultOverlay.querySelector(".result-body");
+        if (resultBody) resultBody.scrollTop = 0;
         void card.offsetWidth;
         card.classList.add("is-entering");
         animateResultTime(finalTime, currentSession);
-        document.getElementById("result-primary").focus();
+        document.getElementById("result-primary").focus({ preventScroll: true });
       }, 280);
     }
 
@@ -8019,8 +8435,8 @@
           lines.push(config.calcTier === "easy"
             ? "简单档只出加减，结果始终在 1 到 " + total + " 之间。"
             : (config.calcTier === "standard"
-              ? "标准档在大棋盘上混入表内乘法，除法只出现能整除的情况。"
-              : "混合档还会出现两步运算与括号，按先乘除后加减计算。"));
+              ? "标准档在结果允许时会混入表内乘法，其余仍是加减。"
+              : "混合档会混入表内乘法、两步运算与括号，按先乘除后加减计算。"));
           lines.push("点错记 1 次错误，算式不会改变。");
           break;
         }
@@ -8138,6 +8554,11 @@
         resumeFlip();
         updateFlipControl();
         timerInterval = window.setInterval(updateTimer, 50);
+        if (state.mode === "endless" && state.endlessQueuedSize) {
+          const queuedSize = state.endlessQueuedSize;
+          state.endlessQueuedSize = 0;
+          finalizeEndlessBoard(queuedSize);
+        }
       } else if (resumeGame && pausedGameStatus === "countdown") {
         state.status = "countdown";
         runCountdown(sessionId);
@@ -8208,6 +8629,11 @@
         resumeFlip();
         updateFlipControl();
         timerInterval = window.setInterval(updateTimer, 50);
+        if (state.mode === "endless" && state.endlessQueuedSize) {
+          const queuedSize = state.endlessQueuedSize;
+          state.endlessQueuedSize = 0;
+          finalizeEndlessBoard(queuedSize);
+        }
       } else {
         state.status = "countdown";
         runCountdown(sessionId);
@@ -8238,6 +8664,8 @@
         }
       } else if (state.mode === "daily") {
         updateDailyEntry();
+        showScreen("home");
+      } else if (state.mode === "endless") {
         showScreen("home");
       } else {
         renderLevels();
@@ -8329,6 +8757,7 @@
         if (button.dataset.openMode === "classic") openClassic();
         else if (button.dataset.openMode === "fun") openFun();
         else if (button.dataset.openMode === "daily") startDaily();
+        else if (button.dataset.openMode === "endless") startEndless();
         else openLevels();
       });
     });
@@ -8700,6 +9129,8 @@
           funSelection[`${state.variant}Stage`] = nextStage;
         }
         startGame("fun", state.size, null, getSelectedFunConfig());
+      } else if (state.mode === "endless") {
+        startEndless();
       } else {
         const funConfig = state.mode === "fun" ? {
           variant: state.variant,
