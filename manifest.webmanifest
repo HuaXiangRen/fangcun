@@ -1,4 +1,5 @@
 {
+  "id": "/fangcun/",
   "name": "方寸之间",
   "short_name": "方寸之间",
   "description": "舒尔特方格注意力训练：经典竞速、每日挑战与多种娱乐玩法。",
@@ -27,6 +28,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-phone-start.jpg",
+      "sizes": "1200x2542",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "方寸之间启动页"
+    },
+    {
+      "src": "./screenshot-phone-home.jpg",
+      "sizes": "1200x2545",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "方寸之间首页与模式列表"
+    },
+    {
+      "src": "./screenshot-phone-fun.jpg",
+      "sizes": "1200x2539",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "方寸之间娱乐玩法选择"
+    },
+    {
+      "src": "./screenshot-phone-achievements.jpg",
+      "sizes": "1200x2540",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "方寸之间成就页"
     }
   ]
 }
