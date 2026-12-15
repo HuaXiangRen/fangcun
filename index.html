@@ -5642,7 +5642,94 @@
       }
     }
 
-    function showScreen(name) {
+    let currentScreen = "start";
+
+    function getNavigationHistory() {
+      const state = history.state;
+      if (state
+        && state.fangcunNavigation === true
+        && typeof state.screen === "string"
+        && Array.isArray(state.stack)
+        && Number.isInteger(state.index)
+        && state.index >= 0
+        && state.index < state.stack.length) {
+        return state;
+      }
+      return null;
+    }
+
+    function initNavigationHistory() {
+      if (getNavigationHistory()) return;
+      history.replaceState({
+        fangcunNavigation: true,
+        screen: currentScreen,
+        stack: [currentScreen],
+        index: 0
+      }, "");
+    }
+
+    function pushHistoryScreen(name) {
+      const current = getNavigationHistory();
+      const base = current ? current.stack.slice(0, current.index + 1) : [currentScreen];
+      const stack = base.concat(name);
+      history.pushState({
+        fangcunNavigation: true,
+        screen: name,
+        stack,
+        index: stack.length - 1
+      }, "");
+    }
+
+    function replaceHistoryScreen(name) {
+      const current = getNavigationHistory();
+      const stack = current ? current.stack.slice(0, current.index + 1) : [name];
+      const index = current ? current.index : 0;
+      stack[index] = name;
+      history.replaceState({
+        fangcunNavigation: true,
+        screen: name,
+        stack,
+        index
+      }, "");
+    }
+
+    function navigateBackTo(target) {
+      if (currentScreen === target) return false;
+      const current = getNavigationHistory();
+      if (!current) return false;
+      for (let index = current.index - 1; index >= 0; index -= 1) {
+        if (current.stack[index] === target) {
+          history.go(index - current.index);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function restoreCurrentScreenHistory() {
+      const current = getNavigationHistory();
+      if (current && current.screen === currentScreen) return;
+      const stack = current ? current.stack.slice(0, current.index + 1) : [];
+      stack.push(currentScreen);
+      history.pushState({
+        fangcunNavigation: true,
+        screen: currentScreen,
+        stack,
+        index: stack.length - 1
+      }, "");
+    }
+
+    function showScreen(name, options = {}) {
+      const previousScreen = currentScreen;
+      const historyMode = options.historyMode || "push";
+      if (historyMode === "push") {
+        if (!getNavigationHistory()) initNavigationHistory();
+        if (name !== previousScreen) pushHistoryScreen(name);
+        else replaceHistoryScreen(name);
+      } else if (historyMode === "replace") {
+        replaceHistoryScreen(name);
+      }
+      currentScreen = name;
       Object.entries(screens).forEach(([key, element]) => {
         element.hidden = key !== name;
       });
@@ -5696,12 +5783,22 @@
     }
 
     function goHome() {
+      if (currentScreen === "game") {
+        if (navigateBackTo("home")) return;
+        prepareLeaveGameScreen();
+        updateWeeklySummary();
+        updateTrainingTrend();
+        updateDailyRecommendation();
+        showScreen("home", { historyMode: "replace" });
+        return;
+      }
       clearAsyncWork();
       state.status = "idle";
       resultOverlay.hidden = true;
       updateWeeklySummary();
       updateTrainingTrend();
       updateDailyRecommendation();
+      if (navigateBackTo("home")) return;
       showScreen("home");
     }
 
@@ -5764,6 +5861,7 @@
       clearAsyncWork();
       resultOverlay.hidden = true;
       renderFunSetup();
+      if ((currentScreen === "flip" || currentScreen === "stage") && navigateBackTo("fun")) return;
       showScreen("fun");
     }
 
@@ -8644,34 +8742,68 @@
       syncWakeLock();
     }
 
-    function leaveGame() {
+    function getGameParentScreen() {
+      if (state.mode === "classic") return "classic";
+      if (state.mode === "fun") {
+        if (state.variant === "flip") return "flip";
+        if (state.variant === "bank" || state.variant === "duo") return "stage";
+        return "fun";
+      }
+      if (state.mode === "daily" || state.mode === "endless") return "home";
+      return "levels";
+    }
+
+    function prepareLeaveGameScreen() {
       clearAsyncWork();
       state.status = "idle";
       resultOverlay.hidden = true;
       if (state.mode === "classic") {
         updateClassicBest();
-        showScreen("classic");
       } else if (state.mode === "fun") {
         renderFunSetup();
-        const variant = state.variant;
-        if (variant === "flip") {
-          showScreen("flip");
-        } else if (variant === "bank" || variant === "duo") {
-          renderVariantSetup();
-          showScreen("stage");
-        } else {
-          showScreen("fun");
-        }
+        if (state.variant === "bank" || state.variant === "duo") renderVariantSetup();
       } else if (state.mode === "daily") {
         updateDailyEntry();
-        showScreen("home");
-      } else if (state.mode === "endless") {
-        showScreen("home");
-      } else {
+      } else if (state.mode !== "endless") {
         renderLevels();
-        showScreen("levels");
       }
+      return getGameParentScreen();
     }
+
+    function leaveGame() {
+      const parent = getGameParentScreen();
+      if (currentScreen === "game" && navigateBackTo(parent)) return;
+      prepareLeaveGameScreen();
+      showScreen(parent, { historyMode: "replace" });
+    }
+
+    function closeTopOverlayForHistory() {
+      if (!rulesOverlay.hidden) { closeFunRules(); return true; }
+      if (!shareOverlay.hidden) { closeSharePanel(); return true; }
+      if (!scienceOverlay.hidden) { closeScience(); return true; }
+      if (!confirmOverlay.hidden) { closeConfirmation(true); return true; }
+      if (!settingsOverlay.hidden) { closeSettings(); return true; }
+      if (!pauseOverlay.hidden) { resumeGame(); return true; }
+      return false;
+    }
+
+    window.addEventListener("popstate", (event) => {
+      if (closeTopOverlayForHistory()) {
+        restoreCurrentScreenHistory();
+        return;
+      }
+      const nav = event.state;
+      const target = nav && nav.fangcunNavigation && screens[nav.screen] ? nav.screen : "start";
+      if (currentScreen === "game" && target !== "game") {
+        prepareLeaveGameScreen();
+      }
+      showScreen(target, { historyMode: "none" });
+      if (target === "home") {
+        updateWeeklySummary();
+        updateTrainingTrend();
+        updateDailyRecommendation();
+      }
+    });
 
     document.addEventListener("keydown", (event) => {
       if (!rulesOverlay.hidden) {
@@ -8747,7 +8879,10 @@
     });
 
     document.getElementById("enter-game").addEventListener("click", () => showScreen("home"));
-    document.getElementById("back-to-start").addEventListener("click", () => showScreen("start"));
+    document.getElementById("back-to-start").addEventListener("click", () => {
+      if (navigateBackTo("start")) return;
+      showScreen("start");
+    });
     document.querySelectorAll("[data-open-settings]").forEach((button) => {
       button.addEventListener("click", openSettings);
     });
@@ -9161,6 +9296,7 @@
     document.getElementById("result-secondary").addEventListener("click", leaveGame);
     document.getElementById("result-share").addEventListener("click", shareResult);
 
+    initNavigationHistory();
     document.getElementById("export-samples").hidden = !DEBUG_ENABLED;
     applyNightMode();
     applyMotionPreference();
