@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.huaxiangren.fangcun",
+      "sha256_cert_fingerprints": [
+        "A6:37:7B:E3:1C:A8:D5:43:8C:19:42:C3:84:5A:CF:85:65:46:59:E4:EA:41:14:15:4E:2E:19:2D:86:F0:75:2E"
+      ]
+    }
+  }
+]
