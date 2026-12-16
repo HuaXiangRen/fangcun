@@ -152,6 +152,39 @@
       width: min(100%, 280px);
     }
 
+    .download-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px 18px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .download-links .download-label {
+      letter-spacing: 0.08em;
+    }
+
+    .download-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .download-links a:hover {
+      border-bottom-color: var(--green);
+    }
+
+    .download-links a:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
     .brand-logo {
       width: clamp(100px, 27vw, 128px);
       height: clamp(100px, 27vw, 128px);
@@ -2960,6 +2993,11 @@
       <h1>方寸之间</h1>
       <p class="subtitle">于方寸之间，寻数字之序</p>
       <button class="primary-button" id="enter-game" type="button">开始游戏</button>
+      <div class="download-links" aria-label="客户端下载">
+        <span class="download-label">客户端下载</span>
+        <a href="https://github.com/HuaXiangRen/fangcun/releases/download/v1.1.0/fangcun-windows-setup-1.1.0.exe" target="_blank" rel="noopener noreferrer">Windows 版</a>
+        <a href="https://github.com/HuaXiangRen/fangcun/releases/download/v1.1.0/fangcun-android-v1.1.0.apk" target="_blank" rel="noopener noreferrer">Android 版</a>
+      </div>
     </section>
 
     <section class="screen home-screen" id="home-screen" hidden>
