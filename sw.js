@@ -1,4 +1,4 @@
-const CACHE_NAME = "fangcun-between-v2";
+const CACHE_NAME = "fangcun-between-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -39,16 +39,38 @@ self.addEventListener("fetch", (event) => {
     (asset) => new URL(asset, self.location.href).href === url.href
   );
 
-  // 应用外壳缓存优先、后台更新：弱网时不再卡在等待网络的空白页
-  if (isNavigation || isCoreAsset) {
-    const cacheKey = isNavigation ? "./index.html" : request;
+  // 页面导航网络优先：发布新版后第一次打开就能拿到最新页面，离线时再回退缓存
+  if (isNavigation) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          try {
+            await cache.put("./index.html", response.clone());
+            await cache.put("./", response.clone());
+          } catch {}
+        }
+        return response;
+      } catch {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match("./index.html"))
+          || (await cache.match("./"))
+          || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // 核心资源缓存优先、后台更新：弱网时不再卡在等待网络的空白页
+  if (isCoreAsset) {
     const network = (async () => {
       try {
         const response = await fetch(request);
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           try {
-            await cache.put(cacheKey, response.clone());
+            await cache.put(request, response.clone());
           } catch {}
         }
         return response;
@@ -59,12 +81,11 @@ self.addEventListener("fetch", (event) => {
     event.waitUntil(network);
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(cacheKey)
-        || (isNavigation ? await cache.match("./") : undefined);
+      const cached = await cache.match(request);
       if (cached) return cached;
       const response = await network;
       if (response) return response;
-      return isNavigation ? (await cache.match("./index.html") || Response.error()) : Response.error();
+      return Response.error();
     })());
     return;
   }
