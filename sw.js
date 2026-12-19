@@ -1,4 +1,4 @@
-const CACHE_NAME = "fangcun-between-v10";
+const CACHE_NAME = "fangcun-between-v12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
