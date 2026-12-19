@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "方寸之间",
+  "version": "1.2.0",
+  "identifier": "io.github.huaxiangren.fangcun",
+  "mainBinaryName": "fangcun",
+  "build": {
+    "beforeDevCommand": "node tools/sync-game.mjs",
+    "beforeBuildCommand": "node tools/sync-game.mjs",
+    "frontendDist": "../game"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "方寸之间",
+        "width": 1040,
+        "height": 880,
+        "minWidth": 720,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true,
+        "backgroundColor": "#f4f1e9"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
