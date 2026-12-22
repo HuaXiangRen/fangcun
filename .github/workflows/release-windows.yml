@@ -6,10 +6,9 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 jobs:
-  build-sign-release:
+  build-release:
     runs-on: windows-latest
 
     steps:
@@ -67,7 +66,7 @@ jobs:
         working-directory: desktop
         run: npm run tauri -- build --bundles nsis
 
-      - name: Prepare unsigned installer artifact
+      - name: Prepare installer artifact
         shell: pwsh
         run: |
           $bundleDir = 'desktop/src-tauri/target/release/bundle/nsis'
@@ -80,60 +79,15 @@ jobs:
           $assetName = "fangcun-windows-setup-$env:FANGCUN_VERSION.exe"
           $assetPath = Join-Path 'release' $assetName
           Copy-Item -LiteralPath $installer.FullName -Destination $assetPath -Force
-          Add-Content -Path $env:GITHUB_ENV -Value "SIGNED_ASSET_NAME=$assetName"
+          Add-Content -Path $env:GITHUB_ENV -Value "ASSET_NAME=$assetName"
           Get-Item -LiteralPath $assetPath | Select-Object Name, Length
 
-      - name: Upload unsigned installer
-        id: unsigned
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-windows-installer
-          path: release/${{ env.SIGNED_ASSET_NAME }}
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Sign installer with SignPath
-        id: signing
-        uses: signpath/github-action-submit-signing-request@v3
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
-          parameters: |
-            version: ${{ toJSON(env.FANGCUN_VERSION) }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 7200
-          output-artifact-directory: ${{ runner.temp }}/signed-installer
-
-      - name: Verify Authenticode signature
-        shell: pwsh
-        run: |
-          $signedDir = Join-Path $env:RUNNER_TEMP 'signed-installer'
-          $signedInstaller = Get-ChildItem -LiteralPath $signedDir -Recurse -Filter '*.exe' | Select-Object -First 1
-          if (-not $signedInstaller) {
-            throw "Signed installer was not returned in $signedDir."
-          }
-
-          $signature = Get-AuthenticodeSignature -LiteralPath $signedInstaller.FullName
-          if ($signature.Status -ne 'Valid') {
-            throw "Signature check failed: $($signature.Status)"
-          }
-          if ($signature.SignerCertificate.Subject -notmatch 'SignPath Foundation') {
-            throw "Unexpected signer: $($signature.SignerCertificate.Subject)"
-          }
-
-          $assetPath = Join-Path 'release' $env:SIGNED_ASSET_NAME
-          Copy-Item -LiteralPath $signedInstaller.FullName -Destination $assetPath -Force
-          Write-Host "Verified signer: $($signature.SignerCertificate.Subject)"
-
-      - name: Attach signed installer to GitHub Release
+      - name: Attach installer to GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.event.release.tag_name }}"
-          $assetPath = Join-Path 'release' $env:SIGNED_ASSET_NAME
+          $assetPath = Join-Path 'release' $env:ASSET_NAME
           gh release upload $tag $assetPath --repo "${{ github.repository }}" --clobber
-          Write-Host "Uploaded $($env:SIGNED_ASSET_NAME) to release $tag"
+          Write-Host "Uploaded $($env:ASSET_NAME) to release $tag"
